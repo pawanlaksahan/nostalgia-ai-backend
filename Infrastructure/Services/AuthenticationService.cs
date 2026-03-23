@@ -30,7 +30,7 @@ namespace Infrastructure.Services
             _httpClientFactory = httpClientFactory;
         }
 
-        public async Task<GoogleJsonWebSignature.Payload?> ValidateGoogleAuthenticationToken(string token)
+        public async Task<GoogleJsonWebSignature.Payload?> ValidateGoogleAuthenticationTokenAsync(string token)
         {
             var googleClientID = _configuration["GoogleClientId"];
             if (!string.IsNullOrEmpty(googleClientID))
@@ -49,7 +49,7 @@ namespace Infrastructure.Services
             return null;
         }
 
-        public async Task<MetaUserDto?> ValidateMetaAuthenticationToken(string token)
+        public async Task<MetaUserDto?> ValidateMetaAuthenticationTokenAsync(string token)
         {
             var appId = _configuration["Meta:AppId"];
             var appSecret = _configuration["Meta:AppSecret"];

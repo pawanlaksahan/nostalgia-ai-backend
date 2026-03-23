@@ -20,8 +20,8 @@ namespace nostalgia_ai_backend.Controllers
             _userRepository = userRepository;
         }
 
-        [HttpPost("googleLoginValidate")]
-        public async Task<ActionResult<string>> ValidateGoogleAuthentication(LoginToken token, String provider)
+        [HttpPost("socialLoginValidate")]
+        public async Task<ActionResult<string>> ValidateSocialAuthentication(LoginToken token, String provider)
         {
             try
             {
@@ -30,7 +30,7 @@ namespace nostalgia_ai_backend.Controllers
                     SocialProfile? socialProfile = null;
                     if (provider.ToLower() == "google")
                     {
-                        var googleData = await _authenticationService.ValidateGoogleAuthenticationToken(token.TokenId);
+                        var googleData = await _authenticationService.ValidateGoogleAuthenticationTokenAsync(token.TokenId);
                         if (googleData != null)
                         {
                             socialProfile = new SocialProfile
@@ -43,7 +43,7 @@ namespace nostalgia_ai_backend.Controllers
                     }
                     else if(provider.ToLower() == "meta")
                     {
-                        var metaData = await _authenticationService.ValidateMetaAuthenticationToken(token.TokenId);
+                        var metaData = await _authenticationService.ValidateMetaAuthenticationTokenAsync(token.TokenId);
                         if (metaData != null)
                         {
                             var names = metaData.Name.Split(' ', 2);

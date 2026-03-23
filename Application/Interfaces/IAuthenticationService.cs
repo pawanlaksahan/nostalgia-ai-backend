@@ -10,8 +10,8 @@ namespace Application.Interfaces
 {
     public interface IAuthenticationService
     {
-        Task<GoogleJsonWebSignature.Payload?> ValidateGoogleAuthenticationToken(string token);
-        Task<MetaUserDto?> ValidateMetaAuthenticationToken(string token);
+        Task<GoogleJsonWebSignature.Payload?> ValidateGoogleAuthenticationTokenAsync(string token);
+        Task<MetaUserDto?> ValidateMetaAuthenticationTokenAsync(string token);
         string GenerateJwtToken(int userId);
     }
 }
